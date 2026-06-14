@@ -1,0 +1,43 @@
+<resources>
+    <string name="app_name">Трекер сна</string>
+    
+    <!-- Navigation -->
+    <string name="title_journal">Журнал</string>
+    <string name="title_stats">Статистика</string>
+    <string name="title_goals">Цели</string>
+    
+    <!-- Journal Screen -->
+    <string name="add_record">Добавить запись</string>
+    <string name="no_records">Нет записей о сне. Нажмите +, чтобы добавить первую запись!</string>
+    <string name="bedtime_label">Время отбоя:</string>
+    <string name="wakeup_label">Время подъёма:</string>
+    <string name="quality_label">Качество сна:</string>
+    <string name="notes_label">Заметки:</string>
+    <string name="save">Сохранить</string>
+    <string name="cancel">Отмена</string>
+    <string name="delete_entry">Удалить запись</string>
+    
+    <!-- Add Sleep Record Dialog -->
+    <string name="dialog_add_title">Новая запись о сне</string>
+    <string name="select_date">Выбрать дату</string>
+    <string name="select_time">Выбрать время</string>
+    <string name="notes_hint">Как вы спали? (например: просыпался ночью, пил кофе перед сном)</string>
+    
+    <!-- Stats Screen -->
+    <string name="weekly_stats_title">Статистика за неделю</string>
+    <string name="avg_sleep_duration">Средняя продолжительность:</string>
+    <string name="avg_sleep_quality">Среднее качество сна:</string>
+    <string name="no_stats_data">Недостаточно данных для статистики за неделю.</string>
+    <string name="hours_suffix">ч</string>
+    <string name="sleep_hours_chart">График сна (часы)</string>
+    
+    <!-- Goals Screen -->
+    <string name="goals_title">Настройки цели</string>
+    <string name="sleep_duration_goal">Целевая продолжительность сна (часы):</string>
+    <string name="target_bedtime">Желаемое время отбоя:</string>
+    <string name="target_wakeup">Желаемое время подъёма:</string>
+    <string name="save_goals">Сохранить цели</string>
+    <string name="goals_saved">Настройки целей сохранены!</string>
+    <string name="hours_format">%1$d ч</string>
+    <string name="invalid_inputs">Пожалуйста, проверьте правильность ввода данных.</string>
+</resources>

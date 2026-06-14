@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_slate_900">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/goals_title"
+            android:textColor="@color/text_slate_100"
+            android:textSize="@dimen/text_size_xlarge"
+            android:textStyle="bold"
+            android:layout_marginBottom="24dp" />
+
+        <!-- Card Container -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardBackgroundColor="@color/bg_slate_800"
+            app:cardCornerRadius="@dimen/card_corner_radius"
+            app:strokeColor="@color/primary_light"
+            app:strokeWidth="1dp"
+            android:layout_marginBottom="24dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <!-- Target Sleep Duration Goal -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/sleep_duration_goal"
+                    android:textColor="@color/accent_lavender"
+                    android:textStyle="bold"
+                    android:textSize="@dimen/text_size_normal"
+                    android:layout_marginBottom="8dp" />
+
+                <EditText
+                    android:id="@+id/edit_goal_duration"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="например: 8"
+                    android:inputType="numberDecimal"
+                    android:textColor="@color/text_slate_100"
+                    android:textColorHint="@color/text_slate_400"
+                    android:backgroundTint="@color/accent_lavender"
+                    android:layout_marginBottom="20dp"/>
+
+                <!-- Target Bedtime Goal -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/target_bedtime"
+                    android:textColor="@color/accent_lavender"
+                    android:textStyle="bold"
+                    android:textSize="@dimen/text_size_normal"
+                    android:layout_marginBottom="8dp"/>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="20dp">
+
+                    <Button
+                        android:id="@+id/btn_target_bedtime"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/select_time"
+                        android:backgroundTint="@color/primary_light"
+                        android:textColor="@color/white"
+                        android:layout_marginEnd="16dp"/>
+
+                    <TextView
+                        android:id="@+id/text_target_bedtime"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/text_slate_100"
+                        android:textSize="@dimen/text_size_normal"
+                        android:text="22:30" />
+                </LinearLayout>
+
+                <!-- Target Wakeup Goal -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/target_wakeup"
+                    android:textColor="@color/accent_lavender"
+                    android:textStyle="bold"
+                    android:textSize="@dimen/text_size_normal"
+                    android:layout_marginBottom="8dp"/>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="12dp">
+
+                    <Button
+                        android:id="@+id/btn_target_wakeup"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/select_time"
+                        android:backgroundTint="@color/primary_light"
+                        android:textColor="@color/white"
+                        android:layout_marginEnd="16dp"/>
+
+                    <TextView
+                        android:id="@+id/text_target_wakeup"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/text_slate_100"
+                        android:textSize="@dimen/text_size_normal"
+                        android:text="06:30" />
+                </LinearLayout>
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Save Button -->
+        <Button
+            android:id="@+id/btn_save_goals"
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:text="@string/save_goals"
+            android:backgroundTint="@color/accent_lavender"
+            android:textColor="@color/primary_indigo"
+            android:textStyle="bold"
+            android:textSize="@dimen/text_size_normal" />
+
+    </LinearLayout>
+</ScrollView>

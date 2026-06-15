@@ -21,7 +21,7 @@
     <string name="dialog_add_title">Новая запись о сне</string>
     <string name="select_date">Выбрать дату</string>
     <string name="select_time">Выбрать время</string>
-    <string name="notes_hint">Как вы спали? (например: просыпался ночью, пил кофе перед сном)</string>
+    <string name="notes_hint">Как вы спали?</string>
     
     <!-- Stats Screen -->
     <string name="weekly_stats_title">Статистика за неделю</string>

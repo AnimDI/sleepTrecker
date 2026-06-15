@@ -14,8 +14,18 @@ import java.util.Date
 import java.util.Locale
 
 class SleepEntryAdapter(
+    private val onEntryClickListener: (SleepEntry) -> Unit,
     private val onDeleteClickListener: (SleepEntry) -> Unit
 ) : ListAdapter<SleepEntry, SleepEntryAdapter.ViewHolder>(SleepDiffCallback()) {
+
+    private var sleepGoalDuration: Float = 8.0f
+
+    fun setSleepGoalDuration(duration: Float) {
+        if (sleepGoalDuration != duration) {
+            sleepGoalDuration = duration
+            notifyDataSetChanged()
+        }
+    }
 
     private val dateFormatter = SimpleDateFormat("d MMMM (EEEE)", Locale("ru"))
     private val timeFormatter = SimpleDateFormat("HH:mm", Locale("ru"))
@@ -71,6 +81,20 @@ class SleepEntryAdapter(
                 colorRes
             )
 
+            val diff = item.durationHours - sleepGoalDuration
+            val diffFormatted = String.format(Locale.US, "%.1f", Math.abs(diff))
+            if (diff >= 0f) {
+                binding.textGoalComparison.text = "Цель выполнена! (+$diffFormatted ч)"
+                binding.textGoalComparison.setTextColor(
+                    ContextCompat.getColor(binding.root.context, R.color.quality_good)
+                )
+            } else {
+                binding.textGoalComparison.text = "Недосып: -$diffFormatted ч"
+                binding.textGoalComparison.setTextColor(
+                    ContextCompat.getColor(binding.root.context, R.color.quality_bad)
+                )
+            }
+
             if (item.notes.trim().isNotEmpty()) {
                 binding.textNotes.visibility = ViewGroup.VISIBLE
                 binding.textNotes.text = "Заметки: ${item.notes}"
@@ -78,8 +102,12 @@ class SleepEntryAdapter(
                 binding.textNotes.visibility = ViewGroup.GONE
             }
 
-            binding.btn_delete.setOnClickListener {
+            binding.btnDelete.setOnClickListener {
                 onDeleteClickListener(item)
+            }
+
+            binding.root.setOnClickListener {
+                onEntryClickListener(item)
             }
         }
     }

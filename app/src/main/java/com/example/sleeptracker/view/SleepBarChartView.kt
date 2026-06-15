@@ -2,6 +2,7 @@ package com.example.sleeptracker.view
 
 import android.content.Context
 import android.graphics.Canvas
+import android.graphics.DashPathEffect
 import android.graphics.Paint
 import android.graphics.RectF
 import android.util.AttributeSet
@@ -33,6 +34,17 @@ class SleepBarChartView @JvmOverloads constructor(
     private val linePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         strokeWidth = 2f
         style = Paint.Style.STROKE
+    }
+
+    private val goalLinePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        strokeWidth = 3f
+        style = Paint.Style.STROKE
+        pathEffect = DashPathEffect(floatArrayOf(15f, 10f), 0f)
+    }
+
+    private val goalTextPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        textSize = 28f
+        style = Paint.Style.FILL
     }
 
     private val colorAccentLavender = ContextCompat.getColor(context, R.color.accent_lavender)
@@ -74,6 +86,19 @@ class SleepBarChartView @JvmOverloads constructor(
             
             val labelValue = (ratio * maxDurationVal).toInt()
             canvas.drawText("${labelValue}ч", leftPadding - 15f, y + 10f, textPaint)
+        }
+
+        if (sleepGoalHours > 0f && sleepGoalHours <= maxDurationVal) {
+            val goalRatio = sleepGoalHours / maxDurationVal
+            val goalY = topPadding + graphHeight * (1 - goalRatio)
+            
+            goalLinePaint.color = colorAccentLavender
+            canvas.drawLine(leftPadding, goalY, width - rightPadding, goalY, goalLinePaint)
+            
+            goalTextPaint.color = colorAccentLavender
+            goalTextPaint.textAlign = Paint.Align.RIGHT
+            val goalLabel = String.format(Locale.US, "Цель: %.1fч", sleepGoalHours)
+            canvas.drawText(goalLabel, width - rightPadding - 10f, goalY - 10f, goalTextPaint)
         }
 
         if (sleepEntries.isEmpty()) {

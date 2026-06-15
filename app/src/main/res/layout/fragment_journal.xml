@@ -18,15 +18,112 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
+    <LinearLayout
+        android:id="@+id/layout_legend"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginTop="8dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/text_title">
+
+        <TextView
+            android:id="@+id/text_journal_goal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Цель: 8.0 ч  •  "
+            android:textColor="@color/accent_lavender"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Качество сна: "
+            android:textColor="@color/text_slate_400"
+            android:textSize="12sp" />
+
+        <View
+            android:layout_width="8dp"
+            android:layout_height="8dp"
+            android:background="@drawable/circle_indicator"
+            android:backgroundTint="@color/quality_very_bad" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text=" 1  "
+            android:textColor="@color/text_slate_100"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:layout_marginStart="2dp" />
+
+        <View
+            android:layout_width="8dp"
+            android:layout_height="8dp"
+            android:background="@drawable/circle_indicator"
+            android:backgroundTint="@color/quality_bad" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text=" 2  "
+            android:textColor="@color/text_slate_100"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:layout_marginStart="2dp" />
+
+        <View
+            android:layout_width="8dp"
+            android:layout_height="8dp"
+            android:background="@drawable/circle_indicator"
+            android:backgroundTint="@color/quality_fair" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text=" 3  "
+            android:textColor="@color/text_slate_100"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:layout_marginStart="2dp" />
+
+        <View
+            android:layout_width="8dp"
+            android:layout_height="8dp"
+            android:background="@drawable/circle_indicator"
+            android:backgroundTint="@color/quality_good" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text=" 4  "
+            android:textColor="@color/text_slate_100"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:layout_marginStart="2dp" />
+
+        <View
+            android:layout_width="8dp"
+            android:layout_height="8dp"
+            android:background="@drawable/circle_indicator"
+            android:backgroundTint="@color/quality_excellent" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text=" 5"
+            android:textColor="@color/text_slate_100"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:layout_marginStart="2dp" />
+    </LinearLayout>
+
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recycler_view"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:layout_marginTop="16dp"
+        android:layout_marginTop="12dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/text_title"
+        app:layout_constraintTop_toBottomOf="@id/layout_legend"
         tools:listitem="@layout/item_sleep_entry" />
 
     <TextView
